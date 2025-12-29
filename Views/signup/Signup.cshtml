@@ -1,0 +1,67 @@
+﻿
+
+<div class=" container-fluid">
+	<div class=" row">
+		<div class="col-lg-4 col-sm-12 col-md-6">
+			@using(Html.BeginForm("showData", "form"))
+			{
+
+				List<string> crs = new List<string> { "BCA", "MCA", "ABCD" };
+
+
+				<div>
+					@Html.Label("nm","Enter First Name", new{@class ="Form-label"})
+				</div>
+				<div>
+					@Html.TextBox(" ", " ", new { @class = "Form-Control" })
+				</div>
+				<div>
+					@Html.Label("nm","Enter Last Name", new{@class ="Form-label"})
+				</div>
+				<div>
+					@Html.TextBox(" ", " ", new { @class = "Form-Control" })
+				</div>
+				<div>
+					@Html.Label("nm", "Create a password", new { @class = "Form-label" })
+				</div>
+				<div>
+					@Html.TextBox(" ", " ", new { @class = "Form-Control" })
+				</div>
+				<div>
+					@Html.Label("nm", "Confirm Password", new { @class = "Form-label" })
+				</div>
+				<div>
+					@Html.TextBox(" ", " ", new { @class = "Form-Control" })
+				</div>
+				<div>
+					@Html.Label("nm", "Select Gender", new { @class = "Form-label" })
+				</div>
+				<div>
+					@Html.RadioButton("nm", "Male",true, new { id = "male" })Male
+				</div>
+				<div>
+					@Html.RadioButton("nm", "Female", new { id = "Female" })Female
+				</div>
+				<div>
+					@Html.RadioButton("nm", "Other", new { id = "Other" })Other
+				</div>
+				<div>
+					@Html.Label("nm", "Select Course", new { @class = "Form-label" })
+				</div>
+
+				<div>
+					@Html.DropDownList("Course", new SelectList(crs), "--Select Course--")
+				</div>
+				<hr />
+				<div>
+					<input type="submit" class="btn btn-success" value="Register"/>
+					<input type="reset" class="btn btn-danger" value="reset" />
+				</div>
+
+				<div>
+					@Html.ActionLink("Click to Login", "Login", "Login")
+				</div>
+			}
+		</div>
+	</div>
+</div>

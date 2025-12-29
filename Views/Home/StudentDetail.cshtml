@@ -1,0 +1,123 @@
+﻿@* 		
+<p>Students Detail </p>
+<br />
+	@{
+    // Check if students are available in the ViewBag (or Model)
+    var students = ViewBag.Students as List<webDevelopment.Models.Student>;
+    {
+}
+
+		if (!string.IsNullOrEmpty((string)ViewBag.Name))
+		{
+<div>
+    <table class="table">
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>Name</th>
+						<th>Class</th>
+						<th>Number</th>
+						<th>Date of Birth</th>
+						<th>Gender</th>
+						<th>Course</th>
+					</tr>
+				</thead>
+			
+			<tbody>
+				<thead>
+				<td>@Student.ID</td>
+				   <td>@Student.Name</td>
+				   <td>@Student.Clas</td>
+
+				<td>@Student.Number</td>
+
+				<td>@Student.DOB</td>
+
+				<td>@Student.Gender</td>
+
+				<td>@Student.Course</td>
+				 <td>
+                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Update", "Update", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+            </td> 
+			  </thead>	
+			</tbody>
+	</table>
+</div>
+		}
+	}
+
+<div class="text-center">
+	<h1 class="display-4"></h1>
+	<p>Subject Marks <a href="/Home/StudentForm">Add Student</a>.</p>
+</div> *@
+
+@* <p>Students Detail</p>
+<br />
+
+@{
+    // Check if students are available in the ViewBag (or Model)
+    var students = ViewBag.Students as List<webDevelopment.Models.Student>;
+    if (students != null && students.Any())
+    {
+    } *@
+
+@model List<webDevelopment.Models.Student>
+<p>Student Count: @Model.Count()</p>
+
+
+
+<p>Students Detail</p>
+<br />
+
+@if (!Model.Any())
+{
+    <p>No student data available.</p>
+}
+else
+{
+
+    <div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Class</th>
+                    <th>Number</th>
+                    <th>Date of Birth</th>
+                    <th>Gender</th>
+                    <th>Course</th>
+                    <th>Actions</th> <!-- Add action links for Edit, Delete, etc. -->
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var student in Model)
+                {
+                    <tr>
+                        <td>@student.ID</td>          <!-- Display Student ID -->
+                        <td>@student.Name</td>        <!-- Display Student Name -->
+                        <td>@student.Clas</td>       <!-- Display Student Class -->
+                        <td>@student.Number</td>      <!-- Display Student Number -->
+                        <td>@student.DOB.ToShortDateString()</td> <!-- Display Student DOB -->
+                        <td>@student.Gender</td>      <!-- Display Student Gender -->
+                        <td>@student.Course</td>      <!-- Display Student Course -->
+                        <td>
+                            @Html.ActionLink("Edit", "Edit", new { id = student.ID }) |
+                            @Html.ActionLink("Update", "Update", new { id = student.ID }) |
+                            @Html.ActionLink("Delete", "Delete", new { id = student.ID })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+}
+ <!-- End of if statement checking students -->
+
+<div class="text-center">
+    <h1 class="display-4"></h1>
+    <p>Subject Marks <a href="/Home/StudentForm">Add Student</a>.</p>
+</div>

@@ -1,0 +1,22 @@
+﻿@using(Html.BeginForm("Validatie", "Home"))
+{
+	<div>
+	@Html.Label("Enter user Id")
+	</div>
+
+	<div>
+	@Html.TextBox("UserName")
+	</div>
+	
+	<div>
+	@Html.Label("Enter your password")
+	</div>
+
+	<div>
+	@Html.TextBox("Password")
+	</div>
+	<input type="submit"/>
+	<div>
+		@Html.ActionLink("Click to Register", "Signup", "Signup")
+	</div>
+}

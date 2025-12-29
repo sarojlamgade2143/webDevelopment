@@ -1,0 +1,62 @@
+﻿<div class="container">
+	<form asp-controller="Home" asp-action="StudentForm" method="Post">
+		<div>Enter Student Detail</div>
+		<div>
+			<label>Student Name:</label>
+		</div> 
+		<div>
+			<input Type="text" name="Name" />
+		</div> 
+
+		<div>
+			<label>Student Class:</label>
+		</div>
+		<div>
+			<input Type="text" name="Clas" />
+		</div>
+
+		<div>
+			<label>Student Contact Number:</label>
+		</div>
+		<div>
+			<input Type="text" name="Number" />
+		</div>
+
+		<div>
+			<label>DOB:</label>
+		</div>
+		<div>
+			<input type="date" name="DOB" />
+		</div>
+		<br />
+		<div>
+			<label>Gender</label>
+			<select name="Gender">
+				<option value="">Select</option>
+				<option value="Male">Male</option>
+				<option value="Female">Female</option>
+				<option value="Other">Other</option>
+			</select>
+		</div>
+		<br />
+
+		<div>
+			<label>Course</label>
+			<select name="Course">
+				<option value="">Select</option>
+				<option value="BCA">BCA</option>
+				<option value="BBS">BBS</option>
+				<option value="BSC">BSC</option>
+				<option value="BBM">BBM</option>
+			</select>
+		</div>
+		<br />
+		<div>
+			<div>
+				<input type="submit" class="btn btn-success" value="Submit" />
+			</div>
+		</div>
+	</form>
+</div>
+
+
