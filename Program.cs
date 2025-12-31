@@ -1,3 +1,6 @@
+using webDevelopment.Models;
+using Microsoft.EntityFrameworkCore;
+
 namespace webDevelopment
 {
     public class Program
@@ -8,7 +11,7 @@ namespace webDevelopment
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
-
+            builder.Services.AddDbContext<StudentInfoDBContext>(item => item.UseSqlServer(builder.Configuration.GetConnectionString("constr")));
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

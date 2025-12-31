@@ -1,54 +1,78 @@
-﻿<div class="container">
-	<form asp-controller="Home" asp-action="StudentForm" method="Post">
+﻿@model webDevelopment.Models.Student
+
+<div class="container">
+	<form asp-controller="Home" asp-action="StudentForm" method="post">
 		<div>Enter Student Detail</div>
 		<div>
-			<label>Student Name:</label>
-		</div> 
+			<label>Name:</label>
+		</div>
 		<div>
-			<input Type="text" name="Name" />
+			<input asp-for="Name" />
+
+			<br />
+			<span asp-validation-for="Name" style="color:red"></span>
 		</div> 
 
 		<div>
-			<label>Student Class:</label>
+			<label>Class:</label>
 		</div>
 		<div>
-			<input Type="text" name="Clas" />
+			<input asp-for="Clas" />
+			<br />
+			<span asp-validation-for="Clas" style="color:red"></span>
 		</div>
 
 		<div>
-			<label>Student Contact Number:</label>
+			<label>Contact Number:</label>
 		</div>
 		<div>
-			<input Type="text" name="Number" />
+			<input asp-for="Number" />
+			<br />
+			<span asp-validation-for="Number" style="color:red"></span>
+		</div>
+
+		<div>
+			<label>Email Addresss:</label>
+		</div>
+		<div>
+			<input asp-for="Email" />
+			<br />
+			<span asp-validation-for="Email" style="color:red"></span>
 		</div>
 
 		<div>
 			<label>DOB:</label>
 		</div>
 		<div>
-			<input type="date" name="DOB" />
+			<input asp-for="DOB" type="date" />
+			<br />
+			<span asp-validation-for="DOB" style="color:red"></span>
 		</div>
 		<br />
 		<div>
 			<label>Gender</label>
-			<select name="Gender">
+			<select asp-for="Gender">
 				<option value="">Select</option>
 				<option value="Male">Male</option>
 				<option value="Female">Female</option>
 				<option value="Other">Other</option>
 			</select>
+			<br />
+			<span asp-validation-for="Gender" style="color:red"></span>
 		</div>
 		<br />
 
 		<div>
 			<label>Course</label>
-			<select name="Course">
+			<select asp-for="Course">
 				<option value="">Select</option>
 				<option value="BCA">BCA</option>
 				<option value="BBS">BBS</option>
 				<option value="BSC">BSC</option>
 				<option value="BBM">BBM</option>
 			</select>
+			<br />
+			<span asp-validation-for="Course" style="color:red"></span>
 		</div>
 		<br />
 		<div>
